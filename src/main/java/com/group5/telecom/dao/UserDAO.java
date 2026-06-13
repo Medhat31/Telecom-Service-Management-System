@@ -8,23 +8,26 @@ import java.util.List;
 
 public class UserDAO {
 
-    public User findByUsername(String username) {
-        String sql = "SELECT u.user_id, u.username, u.password_hash, u.email, u.role_id, r.role_name, u.created_at " +
-                     "FROM users u LEFT JOIN roles r ON u.role_id = r.role_id " +
-                     "WHERE u.username = ?";
-        try (Connection conn = DatabaseUtil.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, username);
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return mapUser(rs);
-                }
+public User findByUsername(String usernameOrEmail) {
+
+    String sql = "SELECT u.user_id, u.username, u.password_hash, u.email, u.role_id, r.role_name, u.created_at " +
+                 "FROM users u LEFT JOIN roles r ON u.role_id = r.role_id " +
+                 "WHERE u.username = ? OR u.email = ?";
+    try (Connection conn = DatabaseUtil.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {        
+        ps.setString(1, usernameOrEmail);
+        ps.setString(2, usernameOrEmail);
+        
+        try (ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) { 
+                return mapUser(rs); 
             }
-        } catch (SQLException e) {
-            throw new RuntimeException("Database error in findByUsername", e);
         }
-        return null;
+    } catch (SQLException e) {
+        throw new RuntimeException("Database error in findByUsernameOrEmail", e);
     }
+    return null;
+}
 
     public User findById(int userId) {
         String sql = "SELECT u.user_id, u.username, u.password_hash, u.email, u.role_id, r.role_name, u.created_at " +

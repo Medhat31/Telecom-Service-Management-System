@@ -5,9 +5,9 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DatabaseUtil {
-    private static final String URL = "jdbc:postgresql://ep-damp-frost-a5k7y3q3.us-east-1.aws.neon.tech/neondb?sslmode=require";
+    private static final String URL = "jdbc:postgresql://ep-still-term-ahe1e3pl-pooler.c-3.us-east-1.aws.neon.tech/neondb?sslmode=require";
     private static final String USER = "neondb_owner";
-    private static final String PASSWORD = "npg_V7tTioZc1QhE";
+    private static final String PASSWORD = "npg_YOpsj9fKFUl3";
 
     static {
         try {
